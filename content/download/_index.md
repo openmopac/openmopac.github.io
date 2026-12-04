@@ -5,7 +5,7 @@ description: "Download and installation instructions for MOPAC"
 
 The latest version of MOPAC can be downloaded as either a graphical installer or a compressed archive for Linux, Mac, or Windows.
 
-**latest version:** 23.2.6 (November 17, 2026)
+**latest version:** 23.2.6 (December 4, 2026)
 
 | Linux | Mac | Windows |
 |:-:|:-:|:-:|
