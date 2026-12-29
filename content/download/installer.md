@@ -6,8 +6,9 @@ summary: "how to install MOPAC using the stand-alone installers"
 weight: 1
 ---
 
-The graphical installer (`.run`, `.dmg`, or `.exe`) is created using the [Qt Installer Framework](https://doc.qt.io/qtinstallerframework/).
+The graphical installer for Linux (`.run`) and Windows (`.exe`) is created using the [Qt Installer Framework](https://doc.qt.io/qtinstallerframework/).
 It prompts the user for an installation directory and adds the MOPAC executable to the system path.
+Macs have a standard installer package (`.pkg`), which also adds MOPAC to the path.
 
 The compressed archive (`.tar.gz` or `.zip`) contains the MOPAC executable in the `/bin` directory, which depends on shared libraries
 contained in the `/lib` directory on Linux/Mac or the `/bin` directory on Windows.
@@ -36,18 +37,27 @@ of other software that depends on the library.
 
 ## MacOS
 
-MacOS Gatekeeper might not let you run the installer or MOPAC executable directly at first. To satisfy Gatekeeper, you can right-click an executable in Finder,
-select "open", and then acknowledge that you trust the executable in the window that pops up.
+There are two versions of MOPAC for Macs. Use the Apple silicon version (`mac-arm64`) on Macs with an M1 or later processor; it needs macOS 15 or later.
+Use the Intel version (`mac`) on Macs with an Intel processor; it needs macOS 11 or later.
 
-Like Linux, MacOS can have `libiomp5` compatibility problems if an old library version is in the shared library path (`DYLD_LIBRARY_PATH`).
+The installer lets you choose who can use MOPAC:
+
+- **Only you:** MOPAC is installed in `~/opt/mopac`. No administrator password is needed.
+- **All users of the Mac:** MOPAC is installed in `/opt/mopac`. This needs an administrator password.
+
+If MOPAC 23.2.6 or earlier is installed in `/opt/mopac`, uninstall it first. After installing, open a new Terminal window so that the `mopac` command is found.
+
+To uninstall MOPAC, run `~/opt/mopac/uninstall-mopac.sh` or `/opt/mopac/uninstall-mopac.sh` in Terminal.
+
+The installers and programs are signed, with Paul Saxe as the publisher, and have been checked (notarized) by Apple.
+
+Like Linux, the Intel version can have `libiomp5` compatibility problems if an old library version is in the shared library path (`DYLD_LIBRARY_PATH`).
 However, this problem can be fixed on MacOS by moving the offending directories to the failsafe shared library path, `DYLD_FALLBACK_LIBRARY_PATH`,
 which has a lower priority than the RPATH.
 
-The MacOS version of MOPAC is presently built for x86 processors and should run on ARM processors (M*x*) through the Rosetta emulation layer.
-Once x86 MacOS builds are no longer possible, MOPAC will switch to native ARM builds and no longer support x86 on Macs.
-
 ## Windows
 
-Windows Defender might not let you run the installer or MOPAC executable directly at first. You can acknowledge that you trust the executable by
-clicking "more info" and "run anyway" in the Defender window.
+The installer and programs are signed. When you start the installer, Windows asks whether to allow it to make changes, and should show "Verified publisher: Paul Saxe".
+If Windows Defender still stops a new version from running, click "more info", check that the publisher is Paul Saxe, and click "run anyway".
 
+The uninstaller is not signed, so Windows shows "Unknown publisher" when you uninstall MOPAC. This is expected.

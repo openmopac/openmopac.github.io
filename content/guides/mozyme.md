@@ -31,3 +31,20 @@ information about the MOZYME solver and advanced keywords that can further guide
 The MOZYME solver is incompatible with vibrational and excited-state calculations, and polarizability calculations must be static rather than
 frequency-dependent. Because the MOZYME solver requires a closed shell, it is limited to restricted Hartree-Fock (RHF) calculations and cannot
 perform unrestricted Hartree-Fock (UHF) calculations.
+
+## Large systems and threads
+
+From version 23.3.0, MOZYME is multi-threaded, needs much less memory, and is no longer limited to 46,000 atoms.
+MOPAC uses one thread by default, so for large systems add the keyword [`THREADS=n`](https://openmopac.net/Manual/threads.html) to use `n` processor cores.
+On processors with two kinds of cores, such as Apple silicon, the number of fast (performance) cores is a good choice.
+
+These geometry optimizations with PM6-ORG and MOZYME show what to expect. The first step takes longer than the others because it starts from a rough guess of the LMOs.
+
+| System | Atoms | Computer | First step | Each later step | Memory |
+|---|---|---|---|---|---|
+| Water sphere | 9,999 | Laptop (Apple M3 Pro), `THREADS=5` | 61 s | 15 s | 1.6 GB |
+| The same, with `CUTOFF=6` | 9,999 | Laptop (Apple M3 Pro), `THREADS=5` | 25 s | 8 s | 1.0 GB |
+| Protein in water, periodic, with `CUTOFF=6` | 100,868 | Server (AMD EPYC 7702), `THREADS=64` | 19 min | 1.6 min | 17 GB |
+
+[`CUTOFF=6`](https://openmopac.net/Manual/cutoff.html) speeds up the calculation by treating the interactions of atoms more than 6 Å apart approximately.
+It is meant for the early part of a geometry optimization; remove it to finish the optimization and to calculate the final heat of formation.
