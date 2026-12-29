@@ -7,8 +7,8 @@ weight: 7
 ---
 
 While MOPAC is usually used as a command-line executable with file-based input and output, this isn't always convenient or performant.
-In particular, the parallelism of MOPAC is limited to the multithreading of BLAS and LAPACK operations in conventional MOPAC calculations,
-and MOZYME calculations are purely serial. However, the memory usage of MOPAC is usually low, and MOPAC can make use of parallel computing
+In particular, multithreading mostly helps large systems: small calculations gain little from more than one thread.
+However, the memory usage of MOPAC is usually low, and MOPAC can make use of parallel computing
 by running many independent calculations simultaneously. In some computing environments, the throughput of this trivial parallelism may be limited by disk
 access because each MOPAC calculation writes multiple output files to disk.
 
