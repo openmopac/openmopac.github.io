@@ -5,16 +5,19 @@ description: "Download and installation instructions for MOPAC"
 
 The latest version of MOPAC can be downloaded as either a graphical installer or a compressed archive for Linux, Mac, or Windows.
 
-**latest version:** 23.3.0 (December 29, 2026)
+**latest version:** 23.3.1 (December 31, 2026)
 
 | Linux | Mac (Apple silicon) | Mac (Intel) | Windows |
 |:-:|:-:|:-:|:-:|
-| {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.0/mopac-23.3.0-linux.run" >}} installer {{< /button >}} | {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.0/mopac-23.3.0-mac-arm64.pkg" >}} installer {{< /button >}} | {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.0/mopac-23.3.0-mac.pkg" >}} installer {{< /button >}} | {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.0/mopac-23.3.0-win.exe" >}} installer {{< /button >}} |
-| {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.0/mopac-23.3.0-linux.tar.gz" >}} archive {{< /button >}} | {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.0/mopac-23.3.0-mac-arm64.zip" >}} archive {{< /button >}} | {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.0/mopac-23.3.0-mac.zip" >}} archive {{< /button >}} | {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.0/mopac-23.3.0-win.zip" >}} archive {{< /button >}} |
+| {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.1/mopac-23.3.1-linux.run" >}} installer {{< /button >}} | {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.1/mopac-23.3.1-mac-arm64.pkg" >}} installer {{< /button >}} | {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.1/mopac-23.3.1-mac.pkg" >}} installer {{< /button >}} | {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.1/mopac-23.3.1-win.exe" >}} installer {{< /button >}} |
+| {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.1/mopac-23.3.1-linux.tar.gz" >}} archive {{< /button >}} | {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.1/mopac-23.3.1-mac-arm64.zip" >}} archive {{< /button >}} | {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.1/mopac-23.3.1-mac.zip" >}} archive {{< /button >}} | {{< button href="https://github.com/openmopac/mopac/releases/download/v23.3.1/mopac-23.3.1-win.zip" >}} archive {{< /button >}} |
 
-**Changed in this version:** MOPAC now uses one thread unless you ask for more. For large systems, particularly with MOZYME, add the keyword
+**Changed in 23.3.1:** MOZYME and PM7 hydrogen bonds are faster, and `THREADS=n` also works with the OpenBLAS library of conda-forge and
+Debian/Ubuntu. Results are the same as with 23.3.0. See the [release notes](https://github.com/openmopac/mopac/releases/tag/v23.3.1).
+
+**Changed in 23.3.0:** MOPAC now uses one thread unless you ask for more. For large systems, particularly with MOZYME, add the keyword
 [`THREADS=n`](https://openmopac.net/Manual/threads.html) to use `n` processor cores. Some heats of formation also change.
-See the [release notes](https://github.com/openmopac/mopac/releases/tag/v23.3.0) before you upgrade.
+See the [23.3.0 release notes](https://github.com/openmopac/mopac/releases/tag/v23.3.0) before you upgrade from an earlier version.
 
 This version of MOPAC is distributed under the open-source [Apache 2.0 license](https://github.com/openmopac/mopac/blob/main/LICENSE),
 and the source code of MOPAC can be downloaded from its GitHub [repository](https://github.com/openmopac/mopac).
