@@ -23,5 +23,5 @@ Enabling simple, low-cost quantum chemistry calculations since 1983.
 - COSMO model for implicit solvation
 - MOZYME solver for fast closed-shell calculations
 - Large systems such as proteins in water with MOZYME: 10,000 atoms on a laptop, 100,000 or more on a server
-- Multi-threaded for large systems: add the keyword [`THREADS=n`](https://openmopac.net/Manual/threads.html) to use `n` processor cores
+- Multi-threaded for large systems: add the keyword [`THREADS=n`](https://openmopac.net/Manual/threads.html) to use `n` processor cores, or `THREADS=AUTO` to let MOPAC choose
 - Gamma-point treatment of periodic systems in 1D, 2D, and 3D
