@@ -35,7 +35,8 @@ perform unrestricted Hartree-Fock (UHF) calculations.
 ## Large systems and threads
 
 From version 23.3.0, MOZYME is multi-threaded, needs much less memory, and is no longer limited to 46,000 atoms.
-MOPAC uses one thread by default, so for large systems add the keyword [`THREADS=n`](https://openmopac.net/Manual/threads.html) to use `n` processor cores.
+MOPAC uses one thread by default, so for large systems add the keyword [`THREADS=n`](https://openmopac.net/Manual/threads.html) to use `n` processor cores,
+or `THREADS=AUTO` (from version 23.4.0) to let MOPAC choose the number.
 On processors with two kinds of cores, such as Apple silicon, the number of fast (performance) cores is a good choice.
 
 These geometry optimizations with PM6-ORG and MOZYME show what to expect. The first step takes longer than the others because it starts from a rough guess of the LMOs.
